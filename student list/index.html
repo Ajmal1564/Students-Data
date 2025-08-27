@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #a7b2f5;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 550px;
+      margin: auto;
+    }
+    .delete-btn{
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    .delete-btn:hover{
+      background-color: darkred;
+    }
+    
+    h2 {
+      text-align: center;
+      color: rgb(244, 195, 115);
+    }
+    input{
+      width: 300px;
+      margin-bottom: 20px;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+    select{
+      width: 200px;
+      margin-bottom: 15px;
+    }
+    
+    table {
+      margin-top: 20px;
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    table, th, td {
+      border: 1px solid black;
+      text-align: center;
+      padding: 8px;
+    }
+    th {
+      background: #e4dddd;
+    }
+    .submit-btn {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background: green;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>STUDENT DATASHEET</h2>
+  <form id="studentForm">
+    <label>1. Name</label><br>
+    <input type="text" id="name" required><br><br>
+
+    <label>2. Age</label><br>
+    <input type="number" id="age" required><br><br>
+
+    <label>3. Email</label><br>
+    <input type="email" id="email" required><br><br>
+
+    <label>4. Select Your Gender</label><br>
+       <select id="gender">
+        <option>MALE</option>
+        <option>FEMALE</option>
+        <option>OTHERS</option>
+
+       </select>
+    <br><br>
+
+    <label>5. Choose Your Course</label><br>
+    <select id="course">
+      <option>Python</option>
+      <option>Java</option>
+      <option>C++</option>
+      <option>Web Development</option>
+    </select><br><br>
+
+    <label>6. Duration</label><br>
+    <select id="duration">
+      <option>3 months</option>
+      <option>6 months</option>
+    </select><br><br>
+
+    <button type="submit" class="submit-btn">Submit</button>
+  </form>
+</div>
+
+<div class="container">
+  <h2>Submitted Data</h2>
+  <table id="dataTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Email</th>
+        <th>Gender</th>
+        <th>Course</th>
+        <th>Duration</th>
+        <th>Clear</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<script>
+  document.getElementById("studentForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // Get values
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let email = document.getElementById("email").value;
+    let gender = document.querySelector('input[name="gender"]:checked').value;
+    let course = document.getElementById("course").value;
+    let duration = document.getElementById("duration").value;
+
+    // Insert into table
+    let table = document.getElementById("dataTable").getElementsByTagName("tbody")[0];
+    let newRow = table.insertRow();
+
+    newRow.insertCell(0).innerText = name;
+    newRow.insertCell(1).innerText = age;
+    newRow.insertCell(2).innerText = email;
+    newRow.insertCell(3).innerText = gender;
+    newRow.insertCell(4).innerText = course;
+    newRow.insertCell(5).innerText = duration;
+
+    // Add delete button
+    let actionCell = newRow.insertCell(6);
+    let deleteBtn = document.createElement("button");
+    deleteBtn.innerText = "CLEAR";
+    deleteBtn.className = "delete-btn";
+    deleteBtn.onclick = function() {
+      table.deleteRow(newRow.rowIndex - 1);
+    };
+    actionCell.appendChild(deleteBtn);
+
+
+    // Clear form after submit
+    document.getElementById("studentForm").reset();
+  });
+</script>
+
+</body>
+</html>
